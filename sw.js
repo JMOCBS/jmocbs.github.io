@@ -1,5 +1,5 @@
 /* JEOCBS: sayfayı telefonda saklar, internetsiz açılmasını sağlar. Simge ya da bu dosya değişirse AD sonundaki sayı artırılır. */
-var AD = 'jeocbs-1', SAYFA = '/', EK = ['/manifest.webmanifest', '/simge-192.png', '/simge-512.png', '/simge-maske-512.png', '/simge-apple.png'];
+var AD = 'jeocbs-2', SAYFA = '/', EK = ['/manifest.webmanifest', '/simge-192.png', '/simge-512.png', '/simge-maske-512.png', '/simge-apple.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(AD).then(function(c){ return c.addAll([SAYFA].concat(EK).map(function(u){ return new Request(u, {cache: 'no-cache'}); })); }).then(function(){ return self.skipWaiting(); }));
